@@ -1,0 +1,1172 @@
+/* -------------------------------------------------------------------------- */
+/* Global Reset & Base Styles                                                 */
+/* -------------------------------------------------------------------------- */
+
+:root {
+    --color-primary: #1e40af; /* Deep Blue for primary actions/text */
+    --color-secondary: #f97316; /* Orange for accent actions */
+    --color-text-dark: #1f2937;
+    --color-text-light: #4b5563;
+    --color-background: #ffffff;
+    --color-navbar-bg: rgba(255, 255, 255, 0.95);
+    --color-footer-bg: #ffffff;
+    --gradient-artistic: linear-gradient(135deg, hsl(220 90% 50%), hsl(15 80% 60%));
+    --gradient-creative: linear-gradient(135deg, hsl(270 70% 60%), hsl(320 80% 65%));
+    --gradient-hero: linear-gradient(180deg, hsl(220 90% 50% / 0.05), hsl(15 80% 60% / 0.05));
+    --spacing-md: 1.5rem;
+    --spacing-lg: 3rem;
+    --radius: 0.5rem;
+    --navbar-height: 4rem; /* Define a variable for fixed navbar height */
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--color-background);
+    line-height: 1.6;
+    color: var(--color-text-dark);
+    /* Add padding to the top of the body to offset the fixed navbar */
+    padding-top: var(--navbar-height); 
+}
+
+/* Logo */
+.logo{
+    text-decoration: none;
+}
+/* -------------------------------------------------------------------------- */
+/* Navigation Bar (.navbar) - DESKTOP STYLES                                  */
+/* -------------------------------------------------------------------------- */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem var(--spacing-md);
+    background-color: var(--color-navbar-bg);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: var(--navbar-height);
+    z-index: 100;
+}
+
+.navbar__logo-text {
+    font-size: 1.5rem;
+    font-weight: 800;
+    background-image: var(--gradient-artistic);
+    -webkit-background-clip: text;
+    background-clip: text;
+
+    -webkit-text-fill-color: transparent;
+    color: transparent; 
+
+}
+
+.navbar__links-group {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.navbar__link-item {
+    display: flex;
+    align-items: center;
+}
+
+.navbar__link {
+    text-decoration: none;
+    color: var(--color-text-light);
+    font-weight: 600;
+    transition: color 0.2s, border-bottom 0.2s;
+    padding-bottom: 4px;
+}
+
+.navbar__link:hover {
+    color: var(--color-primary);
+    border-bottom: 2px solid var(--color-primary);
+}
+
+.navbar__icons-group {
+    display: flex;
+    gap: 1.25rem;
+}
+
+.navbar__icon {
+    cursor: pointer;
+    transition: transform 0.2s;
+    color: var(--color-text-light); /* Ensure the icon color is set */
+    text-decoration: none; /* Remove underline from the anchor tag */
+}
+
+/* NEW: Style for the Font Awesome icon itself */
+.navbar__icon i {
+    font-size: 1.25rem; /* Set the size on the <i> tag */
+}
+
+.navbar__icon:hover {
+    transform: scale(1.1);
+    color: var(--color-primary);
+}
+
+/* GLOBAL: HIDE HAMBURGER BUTTON ON DESKTOP */
+.navbar__hamburger {
+    display: none; 
+}
+
+/* -------------------------------------------------------------------------- */
+/* Hero Section (.hero) - UPDATED FOR BACKGROUND AND LEFT ALIGNMENT           */
+/* -------------------------------------------------------------------------- */
+
+.hero {
+    min-height: calc(100vh - var(--navbar-height)); /* Adjusted min-height calculation */
+    display: flex;
+    align-items: center; /* Keep centered vertically */
+    justify-content: flex-start; /* Aligns content block to the left */
+    padding: var(--spacing-lg) 2rem; 
+    
+    /* Background Image and Overlay (inspired by the screenshot) */
+    background: 
+        /* Gradient overlay for text readability (white on left, transparent on right) */
+        linear-gradient(to right, 
+            rgba(255, 255, 255, 0.9) 0%, 
+            rgba(255, 255, 255, 0.8) 35%, 
+            rgba(255, 255, 255, 0.5) 60%, 
+            rgba(255, 255, 255, 0.1) 100%
+        ),
+        /* Updated to use the specified image path */
+        url('../assets/images/hero/hero-art.jpg') no-repeat center center/cover;
+    background-size: cover;
+    color: var(--color-text-dark); 
+}
+
+.hero__content {
+    /* Decreased max-width slightly to tighten the container, allowing titles to potentially wrap less often based on screenshot visual */
+    max-width: 55%; 
+    text-align: left; /* Aligns all text inside to the left */
+}
+
+.hero__title {
+    font-size: 2rem; /* Default for smaller screens */
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 0.5rem;
+}
+
+.hero__title--accent {
+    background-image: var(--gradient-artistic);
+    -webkit-background-clip: text;
+    background-clip: text;
+
+    -webkit-text-fill-color: transparent;
+    color: transparent; 
+}
+
+.hero__subtitle-container {
+    margin-top: 1.5rem;
+    margin-bottom: var(--spacing-lg);
+}
+
+.hero__subtitle {
+    font-size: 1.1rem;
+    color: var(--color-text-light);
+    max-width: 100%;
+    margin: 1.5rem 0 2rem 0; /* Adjust spacing and remove auto margins */
+}
+
+.hero__actions {
+    display: flex;
+    justify-content: flex-start; /* Aligns buttons to the left */
+    gap: 1rem;
+    flex-wrap: wrap; /* Allows buttons to wrap on small screens */
+}
+
+
+/* -------------------------------------------------------------------------- */
+/* Action Buttons (.button)                    */
+/* -------------------------------------------------------------------------- */
+
+.button {
+    display: inline-block;
+    padding: 0.4rem 1.75rem;
+    text-decoration: none;
+    font-weight: 500;
+    border-radius: var(--radius);
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 10px rgba(0, 0, 0, 0.15);
+}
+
+/* Primary Button (Solid Blue) */
+.button--primary {
+    background-color: var(--color-primary);
+    color: var(--color-background);
+}
+.button--primary:hover {
+    background-color: #1d4ed8;
+}
+
+/* Secondary Button (Outline/Light) */
+.button--secondary {
+    background-color: var(--color-background);
+    color: var(--color-text-dark);
+    border-color: #d1d5db;
+}
+.button--secondary:hover {
+    background-color: #f3f4f6;
+    color: var(--color-primary);
+    border-color: var(--color-primary);
+}
+
+/* Accent Button (Solid Orange) */
+.button--accent {
+    background-color: var(--color-secondary);
+    color: var(--color-background);
+}
+.button--accent:hover {
+    background-color: #ea580c;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Browse by Category Section (category-browse) - NEW SECTION               */
+/* -------------------------------------------------------------------------- */
+
+.category-browse {
+    padding: 5rem 2rem; /* Match hero padding style */
+    background-color: #fcfcfc; /* Very light gray/off-white background for the section */
+    text-align: center;
+}
+
+.category-browse__title {
+    font-size: 2.25rem;
+    font-weight: 700;
+    color: var(--color-text-dark);
+    margin-bottom: var(--spacing-lg);
+}
+
+.category-browse__grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.category-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 2rem 1rem;
+    border-radius: 1rem; /* Slightly larger radius for the cards */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+    min-height: 160px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+}
+
+.category-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.category-card__icon {
+    font-size: 2.5rem;
+    color: var(--color-primary);
+    margin-bottom: 0.75rem;
+}
+
+.category-card__text {
+    font-size: 1.5rem;
+    font-weight: 500;
+    color: var(--color-text-dark);
+}
+
+/* Specific Card Colors based on screenshot approximation (soft gradients) */
+.category-card--abstract {
+    background: linear-gradient(135deg, #f7e6f0 0%, #fef3f7 100%); /* Soft Pink/Lavender */
+}
+
+.category-card--portraits {
+    background: linear-gradient(135deg, #e6f0f5 0%, #f0f7fb 100%); /* Soft Blue/Gray */
+}
+
+.category-card--nature {
+    background: linear-gradient(135deg, #e9f5e6 0%, #f4fcf3 100%); /* Soft Green */
+}
+
+.category-card--murals {
+    background: linear-gradient(135deg, #f5e6e6 0%, #fcf3f3 100%); /* Soft Peach/Coral */
+}
+
+
+/* -------------------------------------------------------------------------- */
+/* Featured Artworks Section (featured-artworks) - NEW SECTION              */
+/* -------------------------------------------------------------------------- */
+
+.featured-artworks {
+    padding: 4.5rem 1.5rem; /* Consistent padding */
+    background-color: var(--color-background); 
+}
+
+.featured-artworks__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto 2rem; /* Add bottom margin for separation from the grid */
+}
+
+.featured-artworks__title {
+    font-size: 2.75rem;
+    font-weight: 700;
+    padding-bottom: 2rem;
+    color: var(--color-text-dark);
+}
+
+.featured-artworks__view-all {
+    text-decoration: none;
+    color: var(--color-primary);
+    font-weight: 600;
+    font-size: 1rem;
+    transition: color 0.2s;
+}
+
+.featured-artworks__view-all:hover {
+    color: #1d4ed8;
+}
+
+.featured-artworks__grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Artwork Card Styles */
+.artwork-card {
+    background-color: var(--color-background);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    transition: box-shadow 0.3s ease;
+    cursor: pointer;
+}
+
+.artwork-card:hover {
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.artwork-card__image-container {
+    position: relative;
+    width: 100%;
+    /* Ensure the container is square or has a specific aspect ratio */
+    padding-top: 100%; /* Creates a 1:1 aspect ratio */
+}
+
+.artwork-card__image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.artwork-card__tag {
+    position: absolute;
+    top: 0.75rem;
+    left: 0.75rem;
+    background-color: rgba(0, 0, 0, 0.7);
+    color: white;
+    padding: 0.2rem 0.6rem;
+    border-radius: var(--radius);
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.artwork-card__favorite-btn {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    background-color: rgba(255, 255, 255, 0.8);
+    border: none;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.artwork-card__favorite-btn:hover {
+    background-color: rgba(255, 255, 255, 1);
+}
+
+.artwork-card__title,
+.artwork-card__artist,
+.artwork-card__price {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+}
+
+.artwork-card__title {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--color-text-dark);
+    margin-top: 1rem;
+    line-height: 1.3;
+}
+
+.artwork-card__artist {
+    font-size: 0.9rem;
+    color: var(--color-text-light);
+    margin-top: 0.25rem;
+}
+
+.artwork-card__price {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    margin-top: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.artwork-card__cart-btn {
+    /* Override button styles for card specific needs */
+    width: calc(100% - 1.5rem); /* Full width minus padding */
+    margin: 0.75rem;
+    text-align: center;
+    padding: 0.6rem 1rem;
+    box-shadow: none; /* Remove shadow for a cleaner look on the card */
+}
+
+
+/* -------------------------------------------------------------------------- */
+/* Request Custom Art Section (.custom-art-request) - NEW SECTION            */
+/* -------------------------------------------------------------------------- */
+
+.custom-art-request {
+    padding: 4rem 2rem;
+    text-align: center;
+    border-radius: 1rem;
+    max-width: 1200px; /* Keep it slightly narrower than the full page */
+    margin: 3rem auto; /* Center it and give vertical margin */
+    /* Light blue/white gradient background matching the screenshot */
+    background: linear-gradient(135deg, #a6caea 0%, #ffffff 50%, #abc7e3 100%);
+    box-shadow: 0 10px 30px rgba(30, 64, 175, 0.08); /* Soft shadow with a hint of primary color */
+}
+
+.custom-art-request__icon {
+    font-size: 3rem;
+    color: var(--color-primary);
+    margin-bottom: 1rem;
+}
+
+.custom-art-request__title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--color-text-dark);
+    margin-bottom: 0.5rem;
+}
+
+.custom-art-request__subtitle {
+    font-size: 1.5rem;
+    color: var(--color-text-light);
+    max-width: 1000px;
+    margin: 0 auto 2rem auto;
+}
+
+
+/* -------------------------------------------------------------------------- */
+/* Wall Art Section (.wall-art-section) - NEW SECTION for wall murals        */
+/* -------------------------------------------------------------------------- */
+
+.wall-art-section {
+    padding: 5rem 2rem;
+    /* background-color: #f7f9fd; Very light subtle blue background */
+}
+
+.wall-art-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1200px;
+    margin: 0 auto;
+    gap: 3rem;
+}
+
+.wall-art__text-content {
+    flex: 1;
+    text-align: left;
+    max-width: 50%;
+}
+
+.wall-art__title {
+    font-size: 2rem;
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 1rem;
+    color: var(--color-text-dark);
+}
+
+.wall-art__title--accent {
+    color: var(--color-primary);
+}
+
+.wall-art__description {
+    font-size: 1.15rem;
+    color: var(--color-text-light);
+    margin-bottom: 2rem;
+}
+
+.wall-art__features-list {
+    list-style: none;
+    padding-left: 0;
+    margin-bottom: 2rem;
+}
+
+.wall-art__feature-item {
+    font-size: 1.15rem;
+    color: var(--color-text-dark);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+}
+
+.wall-art__feature-icon {
+    /* Simple circle checkmark visual */
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background-color: var(--color-primary);
+    color: white;
+    text-align: center;
+    line-height: 20px;
+    font-size: 0.75rem;
+    margin-right: 0.75rem;
+    font-weight: 900;
+}
+
+.wall-art__image-container {
+    flex: 1;
+    max-width: 50%;
+    border-radius: 1rem;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+.wall-art__image {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+}
+
+
+/* -------------------------------------------------------------------------- */
+/* Footer Section (.footer)                    */
+/* -------------------------------------------------------------------------- */
+.footer {
+    background-color: var(--color-footer-bg); 
+    padding: 4rem 2rem 2rem 2rem;
+    border-top: 1px solid #e5e7eb;
+}
+
+.footer__container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.footer__main-content {
+    display: grid;
+    /* 4 columns: Brand (1.5x), Explore (1x), Artists (1x), Connect (1x) */
+    grid-template-columns: 1.5fr repeat(3, 1fr); 
+    gap: 3rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.footer__logo-group {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.5rem;
+}
+
+.footer__logo-icon {
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+    /* Placeholder style if image path fails */
+    background-color: var(--color-primary); 
+    border-radius: var(--radius);
+}
+
+.footer__logo-text {
+    font-size: 1.5rem;
+    font-weight: 800;
+    background-image: var(--gradient-artistic);
+    -webkit-background-clip: text;
+    background-clip: text;
+
+    -webkit-text-fill-color: transparent;
+    color: transparent; 
+
+}
+
+.footer__tagline {
+    font-size: 0.95rem;
+    color: var(--color-text-light);
+    max-width: 250px;
+    margin-top: 0.75rem;
+}
+
+.footer__column-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--color-text-dark);
+    margin-bottom: 1.25rem;
+}
+
+.footer__links-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer__link-item {
+    margin-bottom: 0.75rem;
+}
+
+.footer__link {
+    text-decoration: none;
+    color: var(--color-text-light);
+    font-size: 0.95rem;
+    transition: color 0.2s;
+}
+
+.footer__link:hover {
+    color: var(--color-primary);
+}
+
+.footer__social-group {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.footer__social-icon {
+    /* Style for the light circular background */
+    background-color: rgba(0, 0, 0, 0.05); 
+    color: var(--color-text-light);
+    font-size: 0.9rem;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s, color 0.2s;
+    text-decoration: none;
+}
+
+.footer__social-icon:hover {
+    background-color: var(--color-primary);
+    color: var(--color-background);
+}
+
+.footer__contact-info {
+    font-size: 0.95rem;
+    color: var(--color-text-light);
+}
+
+.footer__copy {
+    text-align: center;
+    padding-top: 2rem;
+    font-size: 0.85rem;
+    color: var(--color-text-light);
+}
+
+
+/* -------------------------------------------------------------------------- */
+/* Login Page Styles                                                         */
+/* -------------------------------------------------------------------------- */
+
+/* .login-card {
+    border: 2px solid red;
+    background: #fff;
+    padding: 2rem 2.25rem;
+    border-radius: 0.75rem;
+    width: 100%;
+    max-width: 400px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+} */
+
+.login-card {
+    background: #fff;
+    padding: 1.75rem;
+    border-radius: 14px;
+    width: 100%;
+    box-shadow: none;
+}
+
+
+.login-card h2 {
+    /* text-align: center; */
+    margin-top: 0;
+    margin-bottom: 0.25rem;
+}
+
+.login-card p {
+    text-align: center;
+    color: #6b7280;
+    margin-bottom: 1.5rem;
+}
+
+.login-btn {
+    width: 100%;
+    padding: 0.7rem;
+    font-size: 1rem;
+}
+
+
+.form-group {
+    margin-bottom: 1rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.25rem;
+    font-weight: 500;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 0.6rem;
+    border: 1px solid #d1d5db;
+    border-radius: 0.4rem;
+}
+
+.form-group select {
+    width: 100%;
+    padding: 0.65rem;
+    border-radius: 6px;
+    border: 1px solid #d1d5db;
+    font-size: 0.95rem;
+}
+
+.login-btn {
+    width: 100%;
+    margin-top: 1rem;
+}
+
+.login-footer {
+    text-align: center;
+    margin-top: 1rem;
+    font-size: 0.9rem;
+}
+
+.forgot-password {
+    margin-top: 0.75rem;
+    text-align: right;
+}
+
+.forgot-password a {
+    font-size: 0.9rem;
+    color: var(--color-primary);
+    text-decoration: none;
+}
+
+.forgot-password a:hover {
+    text-decoration: underline;
+}
+
+
+/* -------------------------------------------------------------------------- */
+/* AUTH POPUP (SINGLE SOURCE OF TRUTH)                                        */
+/* -------------------------------------------------------------------------- */
+
+.auth-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(6px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+}
+
+.auth-overlay.is-visible {
+    display: flex;
+}
+
+.auth-modal {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+    background: #fff;
+    border-radius: 14px;
+    padding: 0;
+    overflow: hidden;
+    animation: popupFade 0.25s ease;
+}
+
+.auth-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    font-size: 26px;        /* Bigger = professional */
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #111;
+    /* line-height: 1; */
+    z-index: 10;
+}
+
+
+
+@keyframes popupFade {
+    from {
+        transform: scale(0.9);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+
+/* -------------------------------------------------------------------------- */
+/* Media Queries (Responsiveness)             */
+/* -------------------------------------------------------------------------- */
+
+@media (min-width: 768px) {
+    /* Desktop/Tablet - Larger Titles */
+    .hero__title {
+        font-size: 3.15rem;
+    }
+}
+
+@media (max-width: 1024px) {
+    /* Tablet/Medium screen adjustments */
+    .featured-artworks__grid {
+        grid-template-columns: repeat(3, 1fr); 
+    }
+}
+
+@media (max-width: 767px) {
+    /* --- MOBILE LAYOUT: NAVIGATION (Updated for Hamburger Menu) --- */
+    
+    /* 1. Mobile Header Row */
+    .navbar {
+        flex-direction: row; 
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.75rem 1rem;
+        height: var(--navbar-height);
+    }
+
+    .navbar__logo-container {
+        order: 1; 
+        margin-bottom: 0;
+    }
+
+    /* 2. Hamburger Button Styling (Default and Open) */
+    .navbar__hamburger {
+        display: block; /* Show on mobile (overrides global hide) */
+        background: none; 
+        border: none;
+        font-size: 1.5rem;
+        cursor: pointer;
+        color: var(--color-text-dark);
+        padding: 0.5rem;
+        line-height: 1;
+        order: 3; 
+        transition: background-color 0.3s, color 0.3s;
+    }
+
+    /* OPEN STATE: Orange button for 'X' icon (matching screenshot) */
+    .navbar__hamburger.is-open {
+        background-color: var(--color-secondary); 
+        color: var(--color-background); 
+        border-radius: var(--radius);
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0; /* Remove padding when styled as a block */
+    }
+    
+    /* 3. Icons Group (Cart Icon only) */
+    .navbar__icons-group {
+        display: flex;
+        order: 2; /* Cart icon next to logo */
+        gap: 1rem;
+        margin-right: 0.5rem;
+        /* font-size: 1.25rem; */
+    }
+    
+    .navbar__cart-icon{
+        display: none;
+    }
+    .navbar__icons-group .navbar__user-icon {
+        display: none; 
+    }
+
+    
+    .navbar__icons-group .navbar__icon i {
+        font-size: 1.25rem;
+    }
+
+    /* 4. Menu Links Dropdown (Hidden by default) */
+    .navbar__links-group {
+        display: none; /* Hide by default */
+        position: absolute;
+        top: var(--navbar-height); 
+        left: 0;
+        width: 100%;
+        background-color: var(--color-background);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        flex-direction: column;
+        z-index: 90; 
+        padding: 1rem 0;
+    }
+
+    /* Show the menu when the 'is-open' class is added by JavaScript */
+    .navbar__links-group.is-open {
+        display: flex; 
+    }
+    
+    .navbar__link-item {
+        width: 100%; 
+    }
+
+    .navbar__link {
+        padding: 0.75rem 1rem;
+        text-align: left;
+        border-bottom: none;
+    }
+
+
+    /* --- OTHER MOBILE STYLES (Remaining Sections) --- */
+
+    /* Adjust body padding for mobile, since navbar height changes */
+    body {
+        padding-top: var(--navbar-height); 
+    }
+    
+    /* Hero: Adjust alignment and padding for mobile */
+    .hero {
+        justify-content: center; 
+        text-align: center;
+        padding: var(--spacing-lg) 5%;
+        background: 
+            linear-gradient(to bottom, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.7) 40%, rgba(255, 255, 255, 0.1) 100%),
+            url('../assets/images/hero/hero-art.jpg') no-repeat center center/cover;
+    }
+
+    .hero__content {
+        max-width: 100%;
+        text-align: center; 
+    }
+
+    .hero__title {
+        font-size: 2.5rem;
+    }
+
+    .hero__subtitle {
+        font-size: 1rem;
+    }
+
+    .hero__actions {
+        justify-content: center; 
+        flex-direction: column;
+        align-items: center;
+        gap: 0.75rem;
+    }
+    
+    .button {
+        width: 100%;
+        max-width: 300px;
+    }
+    
+    /* Mobile adjustments for the category grid */
+    .category-browse__grid {
+        grid-template-columns: 1fr 1fr; 
+        gap: 1rem;
+    }
+    .category-browse__title {
+        font-size: 2rem;
+        margin-bottom: 2rem;
+    }
+
+    /* Mobile adjustments for the footer */
+    .footer__main-content {
+        grid-template-columns: 1fr; /* Stack columns on mobile */
+        gap: 2rem;
+        padding-bottom: 1.5rem;
+    }
+
+    .footer__brand,
+    .footer__column {
+        text-align: center;
+    }
+
+    .footer__logo-group {
+        justify-content: center;
+    }
+
+    .footer__tagline {
+        max-width: 100%;
+    }
+            
+    .footer__links-list {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.5rem 1.5rem;
+    }
+            
+    .footer__link-item {
+        margin-bottom: 0;
+    }
+            
+    .footer__column-title {
+        text-align: center;
+        margin-bottom: 0.75rem;
+    }
+            
+    .footer__social-group {
+        justify-content: center;
+    }
+            
+    .footer {
+        padding: 3rem 1rem 1.5rem 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .category-browse__grid {
+        grid-template-columns: 1fr; 
+    }
+
+    /* Mobile adjustments for the custom art request section */
+    .custom-art-request {
+        padding: 2.5rem 1rem;
+        max-width: 95%;
+        margin: 2rem auto;
+    }
+    .custom-art-request__title {
+        font-size: 2rem;
+    }
+    .custom-art-request__subtitle {
+        font-size: 1rem;
+    }
+    
+    /* Mobile adjustments for the wall art section */
+    .wall-art-container {
+        flex-direction: column;
+        gap: 2rem;
+    }
+    .wall-art__text-content, .wall-art__image-container {
+        max-width: 100%;
+    }
+    .wall-art__title {
+        font-size: 2.25rem;
+    }
+    .wall-art__description {
+        font-size: 1rem;
+    }
+    .wall-art-section {
+        padding: 3rem 1rem;
+    }
+
+
+    /* Mobile adjustments for the featured artworks grid */
+    .featured-artworks__grid {
+        grid-template-columns: 1fr 1fr; 
+        gap: 1rem;
+    }
+    .featured-artworks__title {
+        font-size: 2rem;
+    }
+    .featured-artworks__header {
+        margin-bottom: 1.5rem;
+    }
+    
+    .artwork-card__cart-btn {
+        font-size: 0.85rem;
+    }
+    
+    .artwork-card__title {
+        font-size: 1rem;
+    }
+
+    /* Mobile adjustments for the footer */
+    .footer__main-content {
+        grid-template-columns: 1fr; /* Stack columns on mobile */
+        gap: 1.5rem;
+        text-align: center;
+    }
+            
+    .footer__brand {
+        text-align: center;
+    }
+            
+    .footer__tagline {
+        margin-left: auto;
+        margin-right: auto;
+    }
+            
+    .footer__links-list {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.5rem 1.5rem;
+    }
+            
+    .footer__link-item {
+        margin-bottom: 0;
+    }
+            
+    .footer__column-title {
+        text-align: center;
+    }
+            
+    .footer__social-group {
+        justify-content: center;
+    }
+            
+    .footer {
+        padding: 3rem 1rem 1.5rem 1rem;
+    }
+
+}
+
+@media (max-width: 500px) {
+    /* Stack cards on very small screens */
+    .featured-artworks__grid {
+        grid-template-columns: 1fr; 
+    }
+}

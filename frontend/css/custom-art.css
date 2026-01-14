@@ -1,0 +1,253 @@
+/* General Configuration */
+:root {
+    --primary-color: #1f2937; /* Dark Gray/Blue */
+    --accent-color: #3b82f6; /* Blue for primary actions/icons */
+    --secondary-color: #f59e0b; /* Amber */
+    --light-bg: #f3f4f6; /* Very light gray */
+    --dark-text: #111827;
+    --light-text: #ffffff;
+    --border-color: #d1d5db; /* Light border */
+    --radius: 0.5rem; /* Standard border radius */
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: var(--light-bg);
+    color: var(--dark-text);
+    margin: 0;
+    padding: 0;
+}
+
+.custom-page{
+    background-color: #F9F9F9;
+}
+.logo{
+    text-decoration: none;
+}
+    
+/* Main Container Styling */
+.container-main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem; /* Consistent padding */
+}
+
+/* Navbar Highlight (Set for the current page) */
+.navbar__link[href="custom_art.html"] {
+    border-bottom: 2px solid var(--accent-color);
+    padding-bottom: 5px;
+}
+
+/* --- 1. Header/Intro Section --- */
+.intro-section {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--dark-text);
+    margin-bottom: 0.5rem;
+}
+
+.section-subtitle {
+    font-size: 1.1rem;
+    color: #4b5563;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+/* --- 2. Process Cards Section --- */
+.process-section {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    justify-content: center;
+    margin-bottom: 3rem;
+}
+
+.process-card {
+    background-color: var(--light-text);
+    border-radius: var(--radius);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    padding: 2rem 1.5rem;
+    text-align: center;
+    flex-basis: 300px; /* Base width */
+    flex-grow: 1;
+    max-width: 350px;
+}
+
+.process-card__icon-wrapper {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background-color: #dbeafe; /* Light blue background for icon */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1rem;
+}
+
+.process-card__icon {
+    width: 30px;
+    height: 30px;
+    color: var(--accent-color); /* Blue icon color */
+}
+
+.process-card__title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: var(--primary-color);
+}
+
+.process-card__description {
+    font-size: 0.95rem;
+    color: #6b7280;
+}
+
+/* --- 3. Custom Request Form --- */
+.form-section {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.custom-art-form {
+    background-color: var(--light-text);
+    padding: 2rem;
+    border-radius: var(--radius);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    font-size: 0.95rem;
+    color: var(--primary-color);
+}
+
+.required {
+    color: var(--accent-color); /* Red asterisk */
+    margin-left: 2px;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+select,
+textarea {
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    font-size: 1rem;
+    background-color: #f9fafb; /* Slightly off-white background for input */
+    transition: border-color 0.2s, box-shadow 0.2s;
+    width: 100%;
+    box-sizing: border-box; /* Include padding/border in element's total width/height */
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+    outline: none;
+    background-color: var(--light-text);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+/* Upload Area Styling */
+.upload-area {
+    border: 2px dashed var(--border-color);
+    border-radius: var(--radius);
+    padding: 2rem;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.3s, background-color 0.3s;
+    background-color: #f9fafb;
+}
+
+.upload-area:hover,
+.upload-area.is-dragover {
+    border-color: var(--accent-color);
+    background-color: #eff6ff;
+}
+
+.upload-icon {
+    width: 3rem;
+    height: 3rem;
+    color: #9ca3af;
+    margin-bottom: 0.5rem;
+}
+
+.upload-text {
+    font-weight: 600;
+    color: var(--primary-color);
+    margin: 0 0 0.25rem 0;
+}
+
+.upload-info {
+    font-size: 0.85rem;
+    color: #6b7280;
+    margin: 0;
+}
+
+.button-submit {
+    width: 100%;
+    padding: 1rem;
+    background-color: var(--accent-color);
+    color: var(--light-text);
+    border: none;
+    border-radius: var(--radius);
+    font-size: 1.15rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 2rem;
+    transition: background-color 0.2s;
+}
+
+.button-submit:hover {
+    background-color: #2563eb;
+}
+
+/* --- Responsive Adjustments --- */
+@media (min-width: 600px) {
+    .process-section {
+        flex-wrap: nowrap;
+        justify-content: space-between;
+    }
+    
+    .process-card {
+        flex-basis: calc(33.33% - 1rem); /* Distribute space evenly */
+        max-width: none;
+    }
+    
+    .form-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .full-width {
+        grid-column: span 2;
+    }
+    
+    .size-budget-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}

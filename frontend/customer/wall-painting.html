@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artify - Wall Painting & Murals</title>
+    <link rel="stylesheet" href="../css/wall-painting.css"> 
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<body class="custom-page">
+    <header>
+        <nav id="main-nav" class="navbar">
+            <div class="navbar__logo-container">
+                <a href="../index.html" class="logo">
+                    <span class="navbar__logo-text">Artify</span>
+                </a>
+            </div>
+
+            <button class="navbar__hamburger" aria-label="Toggle navigation menu" aria-expanded="false">
+                ☰
+            </button>
+
+            <div class="navbar__links-group" id="main-nav-links">
+                <div class="navbar__link-item"><a href="customer/gallery.html" class="navbar__link">Gallery</a></div>
+                <div class="navbar__link-item"><a href="customer/artists.html" class="navbar__link">Artists</a></div>
+                <div class="navbar__link-item"><a href="customer/custom-art.html" class="navbar__link">Custom Art</a></div>
+                <div class="navbar__link-item"><a href="customer/wall-painting.html" class="navbar__link">Wall Painting</a></div>
+                <!-- <div class="navbar__link-item"><a href="artist_dashboard.html" class="navbar__link">Sell Art</a></div> -->
+            </div>
+        
+            <div class="navbar__icons-group">
+
+                <a href="shopping_cart.html" class="navbar__icon navbar__cart-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                </a>
+
+                <!-- LOGIN BUTTON -->
+                <a href="#" class="navbar__icon" onclick="openLogin()">Login</a>
+
+                <!-- PROFILE ICON (hidden initially) -->
+                <a href="profile.html" id="profileIcon" class="navbar__icon" style="display:none;">
+                    <i class="fas fa-user-circle"></i>
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container-main">
+        
+        <section class="hero-section">
+            <div class="hero-content">
+                <h1 class="section-title">
+                    Transform Your Walls
+                </h1>
+                <p class="section-subtitle">
+                    Professional wall painting services for homes, offices, and commercial spaces. Create stunning murals that leave a lasting impression.
+                </p>
+            </div>
+            </section>
+
+        <section class="services-section">
+            <h2 class="section-heading">Our Services</h2>
+            <div class="services-grid">
+                
+                <div class="service-card">
+                    <div class="service-card__icon-wrapper">
+                        <i class="fas fa-home service-card__icon"></i>
+                    </div>
+                    <h3 class="service-card__title">Residential</h3>
+                    <p class="service-card__description">Beautiful murals for your home</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-card__icon-wrapper">
+                        <i class="fas fa-building service-card__icon"></i>
+                    </div>
+                    <h3 class="service-card__title">Office Spaces</h3>
+                    <p class="service-card__description">Professional designs for workplaces</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-card__icon-wrapper">
+                        <i class="fas fa-store service-card__icon"></i>
+                    </div>
+                    <h3 class="service-card__title">Commercial</h3>
+                    <p class="service-card__description">Eye-catching art for businesses</p>
+                </div>
+
+            </div>
+        </section>
+        
+        <section class="styles-section">
+            <h2 class="section-heading">Popular Styles</h2>
+            <div class="styles-grid">
+                
+                <div class="style-card abstract-card">
+                    <div class="style-card__overlay">
+                        <span class="style-card__title">Abstract</span>
+                    </div>
+                    </div>
+                
+                <div class="style-card nature-card">
+                    <div class="style-card__overlay">
+                        <span class="style-card__title">Nature</span>
+                    </div>
+                    </div>
+                
+                <div class="style-card geometric-card">
+                    <div class="style-card__overlay">
+                        <span class="style-card__title">Geometric</span>
+                    </div>
+                    </div>
+                
+                <div class="style-card mural-card">
+                    <div class="style-card__overlay">
+                        <span class="style-card__title">3D Murals</span>
+                    </div>
+                    </div>
+
+            </div>
+        </section>
+
+        <section class="usp-section">
+            <h2 class="section-heading">Why Choose Us?</h2>
+            <div class="usp-list">
+                <div class="usp-item">
+                    <i class="fas fa-check-circle usp-icon"></i>
+                    <span>10+ Years Experience</span>
+                </div>
+                <div class="usp-item">
+                    <i class="fas fa-check-circle usp-icon"></i>
+                    <span>Professional Artists</span>
+                </div>
+                <div class="usp-item">
+                    <i class="fas fa-check-circle usp-icon"></i>
+                    <span>Premium Materials</span>
+                </div>
+                <div class="usp-item">
+                    <i class="fas fa-check-circle usp-icon"></i>
+                    <span>Satisfaction Guaranteed</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="quote-form-section">
+            <form action="#" method="POST" class="wall-painting-form">
+                <h2 class="form-heading">Get a Free Quote</h2>
+                <div class="form-grid contact-grid">
+                    <div class="form-group">
+                        <label for="full_name">Full Name <span class="required">*</span></label>
+                        <input type="text" id="full_name" name="full_name" placeholder="John Doe" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">Phone Number <span class="required">*</span></label>
+                        <input type="tel" id="phone" name="phone" placeholder="+91 98765 43210" required>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="email">Email Address <span class="required">*</span></label>
+                        <input type="email" id="email" name="email" placeholder="john@example.com" required>
+                    </div>
+                </div>
+                
+                <div class="form-group full-width">
+                    <label for="location">Location <span class="required">*</span></label>
+                    <input type="text" id="location" name="location" placeholder="City, Area" required>
+                </div>
+                
+                <div class="form-grid details-grid">
+                    <div class="form-group">
+                        <label for="space_type">Space Type <span class="required">*</span></label>
+                        <select id="space_type" name="space_type" required>
+                            <option value="" disabled selected>Select type</option>
+                            <option value="residential">Residential</option>
+                            <option value="office">Office Space</option>
+                            <option value="commercial">Commercial</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="preferred_date">Preferred Date <span class="required">*</span></label>
+                        <input type="date" id="preferred_date" name="preferred_date" placeholder="Pick a date" required>
+                    </div>
+                </div>
+
+                <div class="form-grid size-style-grid">
+                    <div class="form-group">
+                        <label for="wall_size">Wall Size (in feet) <span class="required">*</span></label>
+                        <input type="text" id="wall_size" name="wall_size" placeholder="e.g., 10 x 12" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="style_theme">Preferred Style / Theme <span class="required">*</span></label>
+                        <select id="style_theme" name="style_theme" required>
+                            <option value="" disabled selected>Select style</option>
+                            <option value="abstract">Abstract</option>
+                            <option value="nature">Nature/Landscape</option>
+                            <option value="geometric">Geometric</option>
+                            <option value="3d">3D Murals</option>
+                            <option value="custom">Custom Theme</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group full-width upload-group">
+                    <label for="reference_image">Reference Image (Optional)</label>
+                    <input type="file" id="reference_image" name="reference_image" accept="image/png, image/jpeg, image/jpg">
+                    <p class="upload-info">Upload an image for reference (PNG, JPG, JPEG - Max 5MB)</p>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="additional_details">Additional Details</label>
+                    <textarea id="additional_details" name="additional_details" rows="4" placeholder="Tell us more about your vision, color preferences, or any specific requirements..."></textarea>
+                </div>
+                
+                <button type="submit" class="button-submit">Get Quote</button>
+            </form>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="footer__container">
+            <div class="footer__main-content">
+                
+                <div class="footer__brand">
+                    <div class="footer__logo-group">
+                        <a href="../index.html" class="logo">
+                            <span class="footer__logo-text">Artify</span>
+                        </a>
+                            
+                    </div>
+                    <p class="footer__tagline">
+                        Bringing art to life &mdash; online and on your walls.
+                    </p>
+                </div>
+                
+                <div class="footer__column">
+                    <h4 class="footer__column-title">Explore</h4>
+                    <ul class="footer__links-list">
+                        <li class="footer__link-item"><a href="gallery.html" class="footer__link">Art Gallery</a></li>
+                        <li class="footer__link-item"><a href="custom-art.html" class="footer__link">Custom Art</a></li>
+                        <li class="footer__link-item"><a href="wall-painting.html" class="footer__link">Wall Painting</a></li>
+                        <li class="footer__link-item"><a href="reviews.html" class="footer__link">Reviews</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer__column">
+                    <h4 class="footer__column-title">For Artists</h4>
+                    <ul class="footer__links-list">
+                        <li class="footer__link-item"><a href="artist_dashboard.html" class="footer__link">Sell Your Art</a></li>
+                        <li class="footer__link-item"><a href="#" class="footer__link">Artist Guidelines</a></li>
+                        <li class="footer__link-item"><a href="#" class="footer__link">Commission Info</a></li>
+                        <li class="footer__link-item"><a href="#" class="footer__link">Success Stories</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer__column">
+                    <h4 class="footer__column-title">Connect</h4>
+                    <div class="footer__social-group">
+                        <a href="#" aria-label="Facebook" class="footer__social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/kalakar_dhruv/" aria-label="Instagram" class="footer__social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Twitter" class="footer__social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Email" class="footer__social-icon"><i class="fas fa-envelope"></i></a>
+                    </div>
+                    <p class="footer__contact-info">contact@artify.com</p>
+                </div>
+            </div>
+            
+            <div class="footer__copy">
+                &copy; 2024. Artify. All rights reserved.
+            </div>
+        </div>
+    </footer>
+    
+    <script src="../js/main.js"></script>
+</body>
+</html>

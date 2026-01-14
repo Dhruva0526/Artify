@@ -1,0 +1,448 @@
+/* General Configuration */
+:root {
+    --primary-color: #1f2937; /* Dark Gray/Blue */
+    --accent-color: #3b82f6; /* Blue for primary actions/icons */
+    --secondary-color: #f59e0b; /* Amber/Orange for highlights */
+    --light-bg: #f3f4f6; /* Very light gray */
+    --dark-text: #111827;
+    --light-text: #ffffff;
+    --border-color: #d1d5db; /* Light border */
+    --radius: 0.5rem; /* Standard border radius */
+    --usp-color: #22c55e; /* Green for checkmarks */
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: var(--light-bg);
+    color: var(--dark-text);
+    margin: 0;
+    padding: 0;
+}
+
+.custom-page{
+    background-color: #F9F9F9;
+}
+.logo{
+    text-decoration: none;
+}
+    
+/* Main Container Styling */
+.container-main {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.section-heading {
+    text-align: center;
+    font-size: 2.25rem;
+    font-weight: 700;
+    color: var(--dark-text);
+    margin-bottom: 2.5rem;
+}
+
+/* --- Navbar Styles (Reused/Placeholder) --- */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    background-color: var(--light-text);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.navbar__logo-text {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--dark-text);
+}
+
+.navbar__links-group {
+    display: none; /* Hide by default for mobile */
+}
+
+.navbar__hamburger {
+    display: block;
+    border: none;
+    background: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: var(--dark-text);
+}
+
+.navbar__icons-group {
+    display: flex;
+    gap: 1rem;
+}
+
+.navbar__icon {
+    color: var(--dark-text);
+    font-size: 1.25rem;
+    text-decoration: none;
+}
+/* Navbar Highlight (Set for the current page) */
+.navbar__link[href="wall_painting.html"] {
+    border-bottom: 2px solid var(--accent-color);
+    padding-bottom: 5px;
+}
+
+/* --- 1. Hero Section: Transform Your Walls --- */
+.hero-section {
+    max-width: 1200px;
+    background-image: url('../assets/images/wall/wall-painting.jpg'); /* Placeholder image */
+    background-size: cover;
+    background-position: center;
+    min-height: 400px;
+    display: flex;
+    align-items: center;
+    padding: 4rem 1.5rem;
+    margin-bottom: 3rem;
+    /* Adding a gradient overlay to make text readable */
+    position: relative;
+}
+
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(to right, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 0.7) 35%, rgba(255, 255, 255, 0.1) 100%);
+}
+
+.hero-content {
+    max-width: 600px;
+    position: relative; /* Bring content above the overlay */
+    z-index: 2;
+}
+
+.section-title {
+    font-size: 3rem;
+    font-weight: 800;
+    color: var(--dark-text);
+    margin-bottom: 0.75rem;
+}
+
+.section-subtitle {
+    font-size: 1.2rem;
+    color: #4b5563;
+}
+
+/* --- 2. Our Services Section --- */
+.services-section {
+    padding: 2.5rem 0;
+}
+
+.services-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    justify-content: center;
+}
+
+.service-card {
+    background-color: var(--light-text);
+    border-radius: var(--radius);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    padding: 2rem 1.5rem;
+    text-align: center;
+    flex-basis: 300px; /* Base width */
+    flex-grow: 1;
+    max-width: 350px;
+    transition: transform 0.3s;
+}
+
+.service-card:hover {
+    transform: translateY(-5px);
+}
+
+.service-card__icon-wrapper {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: #fef3c7; /* Light orange background for icon */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1rem;
+}
+
+.service-card__icon {
+    font-size: 1.5rem;
+    color: var(--secondary-color); /* Orange icon color */
+}
+
+.service-card__title {
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+    color: var(--primary-color);
+}
+
+.service-card__description {
+    font-size: 0.9rem;
+    color: #6b7280;
+}
+
+/* --- 3. Popular Styles Section --- */
+.styles-section {
+    padding: 2.5rem 0;
+}
+
+.styles-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+}
+
+.style-card {
+    position: relative;
+    padding-top: 100%; /* 1:1 aspect ratio */
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    background-size: cover;
+    background-position: center;
+}
+
+/* Specific background images based on screenshots */
+.abstract-card {
+    background-image: url('https://placehold.co/400x400/1f2937/ffffff?text=Abstract+Mural');
+}
+.nature-card {
+    background-image: url('https://placehold.co/400x400/f59e0b/1f2937?text=Nature+Mural');
+}
+.geometric-card {
+    background-image: url('https://placehold.co/400x400/ef4444/ffffff?text=Geometric+Mural');
+}
+.mural-card {
+    /* Assuming 3D Murals is the fourth card */
+    background-image: url('https://placehold.co/400x400/9333ea/ffffff?text=3D+Mural');
+}
+
+
+.style-card__overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0) 100%);
+    padding: 1.5rem;
+    display: flex;
+    align-items: flex-end;
+    height: 100%;
+    transition: background 0.3s;
+}
+
+.style-card:hover .style-card__overlay {
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.1) 100%);
+}
+
+.style-card__title {
+    color: var(--light-text);
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+/* --- 4. Why Choose Us? Section (USP) --- */
+.usp-section {
+    padding: 3rem 0 2rem;
+    background-color: var(--light-text); 
+    /* The screenshot shows a slightly lighter background for this section */
+    background-color: #fafafa; 
+    border-radius: var(--radius);
+    margin: 3rem auto;
+    max-width: 100%;
+}
+
+.usp-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem 3rem;
+    padding: 0 1.5rem;
+}
+
+.usp-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.1rem;
+    color: var(--primary-color);
+    font-weight: 500;
+}
+
+.usp-icon {
+    color: var(--accent-color);
+    font-size: 1.25rem;
+}
+
+
+/* --- 5. Get a Free Quote Form --- */
+.quote-form-section {
+    max-width: 800px;
+    margin: 3rem auto 0;
+}
+
+.form-heading {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-bottom: 1.5rem;
+}
+
+.wall-painting-form {
+    background-color: var(--light-text);
+    padding: 2rem;
+    border-radius: var(--radius);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.contact-grid {
+    /* On mobile, Full Name and Phone are side-by-side; Email is full width */
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); 
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    font-size: 0.95rem;
+    color: var(--primary-color);
+}
+
+.required {
+    color: var(--accent-color);
+    margin-left: 2px;
+}
+
+input[type="text"],
+input[type="tel"],
+input[type="email"],
+input[type="date"],
+select,
+textarea {
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    font-size: 1rem;
+    background-color: #f9fafb;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    width: 100%;
+    box-sizing: border-box;
+    /* Special styling for the date input placeholder */
+    color: var(--dark-text);
+}
+
+/* Style for date input placeholder */
+input[type="date"]::placeholder {
+    color: #9ca3af;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+    outline: none;
+    background-color: var(--light-text);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+/* File Upload Specifics */
+.upload-group input[type="file"] {
+    /* Reset padding for file input and make it look cleaner */
+    padding: 0.6rem 0.5rem;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    background-color: #f9fafb;
+}
+
+.upload-group .upload-info {
+    font-size: 0.85rem;
+    color: #6b7280;
+    margin-top: 0.5rem;
+}
+
+.button-submit {
+    width: 100%;
+    padding: 1rem;
+    background-color: var(--accent-color);
+    color: var(--light-text);
+    border: none;
+    border-radius: var(--radius);
+    font-size: 1.15rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 2rem;
+    transition: background-color 0.2s;
+}
+
+.button-submit:hover {
+    background-color: #2563eb;
+}
+
+
+/* --- Responsive Adjustments --- */
+@media (min-width: 600px) {
+    .details-grid,
+    .size-style-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .full-width {
+        grid-column: span 2;
+    }
+}
+
+@media (min-width: 768px) {
+    /* Desktop Navbar */
+    .navbar__links-group {
+        display: flex !important; 
+        gap: 1.5rem;
+        flex-grow: 1;
+        justify-content: center;
+    }
+    
+    .navbar__hamburger {
+        display: none;
+    }
+    
+    .usp-list {
+        gap: 1.5rem 5rem;
+        justify-content: space-between;
+    }
+}
+
+/* Mobile Menu Toggle */
+.navbar__links-group.is-open {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 60px; /* Adjust based on navbar height */
+    left: 0;
+    width: 100%;
+    background-color: var(--light-text);
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    z-index: 10;
+    padding: 1rem 0;
+}
+
+.navbar__links-group.is-open .navbar__link-item {
+    padding: 0.5rem 2rem;
+}

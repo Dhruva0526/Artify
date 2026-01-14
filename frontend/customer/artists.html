@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artify - Meet Our Artists</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/artists.css"> 
+    <link rel="stylesheet" href="../css/auth.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<body class="custom-page">
+    <header>
+        <nav id="main-nav" class="navbar">
+            <div class="navbar__logo-container">
+                <a href="../index.html" class="logo">
+                    <span class="navbar__logo-text">Artify</span>
+                </a>
+            </div>
+            
+            <button class="navbar__hamburger" aria-label="Toggle navigation menu" aria-expanded="false">
+                ☰
+            </button>
+            
+            <div class="navbar__links-group" id="main-nav-links"> 
+                <div class="navbar__link-item"><a href="gallery.html" class="navbar__link">Gallery</a></div>
+                <div class="navbar__link-item"><a href="artists.html" class="navbar__link">Artists</a></div>
+                <div class="navbar__link-item"><a href="custom-art.html" class="navbar__link">Custom Art</a></div>
+                <div class="navbar__link-item"><a href="wall-painting.html" class="navbar__link">Wall Painting</a></div>
+                <!-- <div class="navbar__link-item"><a href="artist_dashboard.html" class="navbar__link">Sell Art</a></div> -->
+            </div>
+            
+            <div class="navbar__icons-group">
+                <a href="shopping_cart.html" class="navbar__icon navbar__cart-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                </a>
+
+                <!-- LOGIN BUTTON -->
+                <a href="#" class="navbar__icon" onclick="openLogin()">Login</a>
+
+                <!-- PROFILE ICON (hidden initially) -->
+                <a href="profile.html" id="profileIcon" class="navbar__icon" style="display:none;">
+                    <i class="fas fa-user-circle"></i>
+                </a>
+
+            </div>
+
+        </nav>
+    </header>
+
+    <main class="container-main">
+        
+        <section class="section-header">
+            <div class="header-icon-wrapper">
+                <i class="fas fa-user-friends header-icon"></i>
+            </div>
+            <h1 class="page-title">Meet Our Artists</h1>
+            <p class="page-subtitle">Discover talented artists from across India. Browse their portfolios, learn about their unique styles, and connect with creators whose work inspires you.</p>
+        </section>
+
+        <section class="search-filter-section">
+            <div class="search-bar">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" class="search-input" placeholder="Search artists...">
+            </div>
+            <div class="filter-dropdown">
+                <select class="filter-select">
+                    <option value="">All Specialties</option>
+                    <option value="abstract">Abstract</option>
+                    <option value="portrait">Portrait</option>
+                    <option value="landscape">Landscape</option>
+                    <option value="urban">Urban & Street Art</option>
+                </select>
+                <i class="fas fa-chevron-down dropdown-icon"></i>
+            </div>
+        </section>
+        
+        <p class="results-count">8 artists found</p>
+
+        <section class="artists-grid">
+            
+            <div class="artist-card">
+                <div class="artist-card__image-container">
+                    <img src="../assets/images/profile/dhruv.JPG" alt="Dhruv Sagar">
+                    <div class="artist-card__rating">
+                        <i class="fas fa-star"></i>
+                        <span>4.9</span>
+                    </div>
+                </div>
+                <h3 class="artist-card__name">Sarah Johnson</h3>
+                <p class="artist-card__specialty">Abstract Artist</p>
+                <p class="artist-card__location"><i class="fas fa-map-marker-alt"></i> Mumbai, India</p>
+                <p class="artist-card__bio">Creating vibrant abstract pieces that capture emotions and energy through...</p>
+                <div class="artist-card__tags">
+                    <span class="tag">Abstract</span>
+                    <span class="tag">Modern</span>
+                    <span class="tag">Colorful</span>
+                </div>
+                <p class="artist-card__works-count"><i class="fas fa-paint-brush"></i> 47 artworks</p>
+                <button class="button-view-profile" data-profile="artist-profile.html">
+                    View Profile
+                </button>
+            </div>
+            
+            <div class="artist-card">
+                <div class="artist-card__image-container">
+                    <img src="../assets/images/profile/dhruv.JPG" alt="Dhruv Sagar">
+                    <div class="artist-card__rating">
+                        <i class="fas fa-star"></i>
+                        <span>4.8</span>
+                    </div>
+                </div>
+                <h3 class="artist-card__name">Mike Chen</h3>
+                <p class="artist-card__specialty">Urban & Street Art</p>
+                <p class="artist-card__location"><i class="fas fa-map-marker-alt"></i> Delhi, India</p>
+                <p class="artist-card__bio">Bringing city streets to canvas with graffiti-inspired art that tells stories o...</p>
+                <div class="artist-card__tags">
+                    <span class="tag">Urban</span>
+                    <span class="tag">Street Art</span>
+                    <span class="tag">Graffiti</span>
+                </div>
+                <p class="artist-card__works-count"><i class="fas fa-paint-brush"></i> 35 artworks</p>
+                <button class="button-view-profile" data-profile="artist-profile.html">
+                    View Profile
+                </button>
+            </div>
+            
+            <div class="artist-card">
+                <div class="artist-card__image-container">
+                    <img src="../assets/images/profile/dhruv.JPG" alt="Dhruv Sagar">
+                    <div class="artist-card__rating">
+                        <i class="fas fa-star"></i>
+                        <span>4.9</span>
+                    </div>
+                </div>
+                <h3 class="artist-card__name">Emma Wilson</h3>
+                <p class="artist-card__specialty">Landscape Painter</p>
+                <p class="artist-card__location"><i class="fas fa-map-marker-alt"></i> Bangalore, India</p>
+                <p class="artist-card__bio">Capturing the beauty of nature through serene landscapes that...</p>
+                <div class="artist-card__tags">
+                    <span class="tag">Landscape</span>
+                    <span class="tag">Nature</span>
+                    <span class="tag">Realistic</span>
+                </div>
+                <p class="artist-card__works-count"><i class="fas fa-paint-brush"></i> 62 artworks</p>
+                <button class="button-view-profile" data-profile="artist-profile.html">
+                    View Profile
+                </button>
+            </div>
+            
+            <div class="artist-card">
+                <div class="artist-card__image-container">
+                    <img src="../assets/images/profile/dhruv.JPG" alt="Dhruv Sagar">
+                    <div class="artist-card__rating">
+                        <i class="fas fa-star"></i>
+                        <span>4.7</span>
+                    </div>
+                </div>
+                <h3 class="artist-card__name">David Lee</h3>
+                <p class="artist-card__specialty">Portrait Artist</p>
+                <p class="artist-card__location"><i class="fas fa-map-marker-alt"></i> Chennai, India</p>
+                <p class="artist-card__bio">Specializing in lifelike portraits that capture the soul and personality of...</p>
+                <div class="artist-card__tags">
+                    <span class="tag">Portrait</span>
+                    <span class="tag">Realistic</span>
+                    <span class="tag">Oil</span>
+                </div>
+                <p class="artist-card__works-count"><i class="fas fa-paint-brush"></i> 28 artworks</p>
+                <button class="button-view-profile" data-profile="artist-profile.html">
+                    View Profile
+                </button>
+            </div>
+            
+            <div class="artist-card">
+                <div class="artist-card__image-container">
+                    <img src="../assets/images/profile/dhruv.JPG" alt="Dhruv Sagar">
+                    <div class="artist-card__rating">
+                        <i class="fas fa-star"></i>
+                        <span>4.5</span>
+                    </div>
+                </div>
+                <h3 class="artist-card__name">Artist Name</h3>
+                <p class="artist-card__specialty">Specialty</p>
+                <p class="artist-card__location"><i class="fas fa-map-marker-alt"></i> City, India</p>
+                <p class="artist-card__bio">Brief biography...</p>
+                <div class="artist-card__tags">
+                    <span class="tag">Tag 1</span>
+                    <span class="tag">Tag 2</span>
+                </div>
+                <p class="artist-card__works-count"><i class="fas fa-paint-brush"></i> 20 artworks</p>
+                <button class="button-view-profile" data-profile="artist-profile.html">
+                    View Profile
+                </button>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="footer__container">
+            <div class="footer__main-content">
+                
+                <div class="footer__brand">
+                    <div class="footer__logo-group">
+                        <a href="../index.html" class="logo">
+                            <span class="footer__logo-text">Artify</span>
+                        </a>
+                            
+                    </div>
+                    <p class="footer__tagline">
+                        Bringing art to life &mdash; online and on your walls.
+                    </p>
+                </div>
+                
+                <div class="footer__column">
+                    <h4 class="footer__column-title">Explore</h4>
+                    <ul class="footer__links-list">
+                        <li class="footer__link-item"><a href="gallery.html" class="footer__link">Art Gallery</a></li>
+                        <li class="footer__link-item"><a href="custom-art.html" class="footer__link">Custom Art</a></li>
+                        <li class="footer__link-item"><a href="wall-painting.html" class="footer__link">Wall Painting</a></li>
+                        <li class="footer__link-item"><a href="reviews.html" class="footer__link">Reviews</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer__column">
+                    <h4 class="footer__column-title">For Artists</h4>
+                    <ul class="footer__links-list">
+                        <li class="footer__link-item"><a href="artist_dashboard.html" class="footer__link">Sell Your Art</a></li>
+                        <li class="footer__link-item"><a href="#" class="footer__link">Artist Guidelines</a></li>
+                        <li class="footer__link-item"><a href="#" class="footer__link">Commission Info</a></li>
+                        <li class="footer__link-item"><a href="#" class="footer__link">Success Stories</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer__column">
+                    <h4 class="footer__column-title">Connect</h4>
+                    <div class="footer__social-group">
+                        <a href="#" aria-label="Facebook" class="footer__social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/kalakar_dhruv/" aria-label="Instagram" class="footer__social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Twitter" class="footer__social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Email" class="footer__social-icon"><i class="fas fa-envelope"></i></a>
+                    </div>
+                    <p class="footer__contact-info">contact@artify.com</p>
+                </div>
+            </div>
+            
+            <div class="footer__copy">
+                &copy; 2024. Artify. All rights reserved.
+            </div>
+        </div>
+    </footer>
+    
+    <!-- AUTH OVERLAY -->
+    <div class="auth-overlay" id="authOverlay">
+        <div class="auth-modal">
+            <button class="auth-close" onclick="closeAuth()">&times;</button>
+            <div id="authContent"></div>
+        </div>
+    </div>
+
+    <script src="../js/auth.js"></script>
+    <script src="../js/artists.js"></script>
+</body>
+</html>

@@ -1,0 +1,373 @@
+/* General Configuration */
+:root {
+    --primary-color: #1f2937; /* Dark Gray/Blue */
+    --accent-color: #ef4444; /* Red */
+    --secondary-color: #f59e0b; /* Amber */
+    --light-bg: #f3f4f6; /* Very light gray */
+    --dark-text: #111827;
+    --light-text: #ffffff;
+    --border-color: #d1d5db; /* Light border */
+    --radius: 0.5rem; /* Standard border radius */
+}
+    
+.logo{
+    text-decoration: none;
+}
+.custom-page{
+    background-color: #F9F9F9;
+}
+/* 1. Navbar Highlight (Set for the current page) */
+.navbar__link[href="gallery.html"] {
+    border-bottom: 2px solid var(--accent-color);
+    padding-bottom: 5px;
+}
+
+/* Main Container Styling */
+.container-main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem; /* Consistent padding */
+}
+
+/* --- 2. Hero/Title Section --- */
+.hero-section {
+    margin-bottom: 2.5rem; 
+}
+
+.section-title {
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--dark-text);
+    margin-bottom: 0.25rem;
+}
+
+.section-subtitle {
+    font-size: 1.1rem;
+    color: #6b7280;
+}
+    
+/* --- 3. Search and Filter Bar --- */
+.filter-section {
+    margin-bottom: 2.5rem;
+}
+    
+.filter-layout {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap; 
+    align-items: stretch; /* Stretch items vertically for alignment */
+    gap: 1rem; /* Added gap for better mobile spacing if elements wrap */
+}
+
+.search-container {
+    position: relative;
+    flex-grow: 1;
+    min-width: 350px; /* Base minimum width for search bar */
+}
+
+.search-input {
+    width: 100%;
+    padding: 0.75rem 1rem 0.75rem 3rem; /* Space for icon */
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    background-color: var(--light-text);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    font-size: 1rem;
+    height: 100%; /* Ensure input matches height of select elements */
+}
+
+.search-icon {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    left: 1rem;
+    height: 1.25rem;
+    width: 1.25rem;
+    color: #9ca3af;
+}
+
+.dropdowns-group {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap; 
+}
+
+.filter-select, .sort-select {
+    padding: 0.75rem 2.5rem 0.75rem 1rem; 
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    background-color: var(--light-text);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    font-size: 1rem;
+    color: var(--dark-text);
+    cursor: pointer;
+    appearance: none; 
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%20viewBox%3D%220%200%20292.4%20292.4%22%3E%3Cpath%20fill%3D%22%236b7280%22%20d%3D%22M287%20114.3L146.2%20255.1%205.4%20114.3h281.6z%22%2F%3E%3C%2Fsvg%3E');
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+    background-size: 0.75rem;
+}
+
+.filter-button {
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    background-color: var(--light-text);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+}
+    
+.filter-button svg {
+    height: 1.25rem;
+    width: 1.25rem;
+    stroke: #6b7280;
+}
+    
+.results-sort-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 1rem;
+    color: #6b7280;
+    padding-top: 0.5rem;
+}
+
+.sort-group {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.sort-label {
+    /* Hide on mobile, show on larger screens */
+    display: none;
+}
+
+
+/* --- 4. Artwork Grid Styles --- */
+
+
+.stretched-link {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1; /* Text ke upar but buttons ke niche */
+    text-decoration: none;
+    display: block;
+}
+
+/* 2. Card ko 'relative' karna zaroori hai */
+.artwork-card {
+    position: relative; /* Stretched link ke liye base */
+    background-color: var(--light-text);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+/* 3. Interactive elements ko z-index dekar upar laya */
+.artwork-card__favorite-btn,
+.artwork-card__cart-btn,
+.artwork-card__tag {
+    position: relative;
+    z-index: 2; /* Taaki ye clickable rahein */
+}
+
+
+.featured-artworks__grid {
+    display: grid;
+    /* Adjusted for better responsiveness */
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); 
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-bottom: 2rem; 
+}
+
+/* Class to initially hide items past the first 8, controlled by JS */
+.artwork-card.hidden {
+    display: none;
+}
+
+/* Artwork Card General Styles */
+.artwork-card {
+    background-color: var(--light-text);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    transition: box-shadow 0.3s ease;
+    cursor: pointer;
+}
+
+.artwork-card:hover {
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.artwork-card__image-container {
+    position: relative;
+    width: 100%;
+    padding-top: 100%; /* Creates a 1:1 aspect ratio */
+}
+
+.artwork-card__image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.artwork-card__tag {
+    position: absolute;
+    top: 0.75rem;
+    left: 0.75rem;
+    background-color: rgba(0, 0, 0, 0.7);
+    color: white;
+    padding: 0.2rem 0.6rem;
+    border-radius: var(--radius);
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.artwork-card__favorite-btn {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    background-color: rgba(255, 255, 255, 0.8);
+    border: none;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.artwork-card__favorite-btn i {
+    color: #9ca3af; /* soft gray */
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.artwork-card__favorite-btn:hover i {
+    color: #ef4444; /* red */
+    transform: scale(1.1);
+}
+
+.artwork-card__favorite-btn.active i {
+    color: #ef4444;
+}
+
+.artwork-card__favorite-btn:hover {
+    background-color: rgba(255, 255, 255, 1);
+}
+
+.artwork-card__title,
+.artwork-card__artist,
+.artwork-card__price {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+}
+
+.artwork-card__title {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--dark-text);
+    margin-top: 1rem;
+    line-height: 1.3;
+}
+
+.artwork-card__artist {
+    font-size: 0.9rem;
+    color: #6b7280; /* Light text color for artist name */
+    margin-top: 0.25rem;
+}
+
+.artwork-card__price {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-top: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.artwork-card__cart-btn {
+    /* Standard button styling for cart action */
+    width: calc(100% - 1.5rem); 
+    margin: 0.75rem;
+    text-align: center;
+    padding: 0.6rem 1rem;
+    background-color: #1e40af; /* A blue color for primary button */
+    color: white;
+    border: none;
+    border-radius: var(--radius);
+    text-decoration: none;
+    display: block;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    transition: background-color 0.2s;
+}
+
+.artwork-card__cart-btn:hover {
+    background-color: #1e3a8a;
+}
+
+/* --- 5. Load More Button Styles --- */
+
+/* Load More Container ko center karne ke liye */
+.load-more-container {
+    display: flex;
+    justify-content: center; /* Horizontally center */
+    align-items: center;     /* Vertically center */
+    padding: 40px 0;         /* Upar aur niche thoda space */
+    width: 100%;             /* Poori width cover kare */
+}
+
+.load-more-btn {
+    padding: 12px 30px;
+    background-color: var(--light-bg);
+    color: var(--dark-text);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.load-more-btn:hover {
+    background-color: #e5e7eb; /* Slightly darker on hover */
+    border-color: #9ca3af;
+    transform: translateY(-2px); /* Chhota sa hover effect */
+}
+
+
+/* Desktop/Tablet Styles */
+@media (min-width: 768px) {
+
+    .filter-layout {
+        flex-wrap: nowrap;
+    }
+    
+    .search-container {
+        /* Increased fixed width for desktop view */
+        flex-basis: 750px; 
+        flex-grow: 0;
+    }
+    
+    .sort-label {
+        display: inline; /* Show "Sort by:" on tablet/desktop */
+    }
+}
+

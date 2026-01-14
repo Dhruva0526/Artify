@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artify - Request Custom Art</title>
+    <link rel="stylesheet" href="../css/custom-art.css"> 
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/auth.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<body class="custom-page">
+    <header>
+        <nav id="main-nav" class="navbar">
+            <div class="navbar__logo-container">
+                <a href="../index.html" class="logo">
+                    <span class="navbar__logo-text">Artify</span>
+                </a>
+            </div>
+            
+            <button class="navbar__hamburger" aria-label="Toggle navigation menu" aria-expanded="false">
+                ☰
+            </button>
+            
+            <div class="navbar__links-group" id="main-nav-links"> 
+                <div class="navbar__link-item"><a href="gallery.html" class="navbar__link">Gallery</a></div>
+                <div class="navbar__link-item"><a href="artists.html" class="navbar__link">Artists</a></div>
+                <div class="navbar__link-item"><a href="custom-art.html" class="navbar__link">Custom Art</a></div>
+                <div class="navbar__link-item"><a href="wall-painting.html" class="navbar__link">Wall Painting</a></div>
+                <!-- <div class="navbar__link-item"><a href="artist_dashboard.html" class="navbar__link">Sell Art</a></div> -->
+            </div>
+            
+            <div class="navbar__icons-group">
+                <a href="shopping_cart.html" class="navbar__icon navbar__cart-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                </a>
+
+                <!-- LOGIN BUTTON -->
+                <a href="#" class="navbar__icon" onclick="openLogin()">Login</a>
+
+                <!-- PROFILE ICON (hidden initially) -->
+                <a href="profile.html" id="profileIcon" class="navbar__icon" style="display:none;">
+                    <i class="fas fa-user-circle"></i>
+                </a>
+
+            </div>
+
+        </nav>
+    </header>
+
+    <main class="container-main">
+        
+        <section class="intro-section">
+            <h1 class="section-title">
+                Request Custom Art
+            </h1>
+            <p class="section-subtitle">
+                Commission a unique piece of art tailored to your vision. Our talented artists will bring your ideas to life with exceptional craftsmanship.
+            </p>
+        </section>
+
+        <section class="process-section">
+            <div class="process-card">
+                <div class="process-card__icon-wrapper">
+                    <svg class="process-card__icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm1 14.992c-1.38 0-2.492-1.112-2.492-2.492s1.112-2.492 2.492-2.492 2.492 1.112 2.492 2.492-1.112 2.492-2.492 2.492zm1.758-7.859c-.588-.588-1.54-.588-2.128 0-.588.588-.588 1.54 0 2.128l3.125 3.125c.588.588 1.54.588 2.128 0 .588-.588.588-1.54 0-2.128l-3.125-3.125zM12 4a8 8 0 1 0 0 16A8 8 0 0 0 12 4zm-1.5 5.5c.828 0 1.5-.672 1.5-1.5s-.672-1.5-1.5-1.5-1.5.672-1.5 1.5.672 1.5 1.5 1.5z"/>
+                    </svg>
+                </div>
+                <h3 class="process-card__title">Describe Your Vision</h3>
+                <p class="process-card__description">Tell us what you want</p>
+            </div>
+
+            <div class="process-card">
+                <div class="process-card__icon-wrapper">
+                    <svg class="process-card__icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm0 18c-4.411 0-8-3.589-8-8s3.589-8 8-8 8 3.589 8 8-3.589 8-8 8zm-.5-13h-1v5.25l4.5 2.5.5-.85-4-2.2z"/>
+                    </svg>
+                </div>
+                <h3 class="process-card__title">Get a Quote</h3>
+                <p class="process-card__description">Receive pricing & timeline</p>
+            </div>
+
+            <div class="process-card">
+                <div class="process-card__icon-wrapper">
+                    <svg class="process-card__icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm4.25 7.5L10 15.75l-4.25-4.25 1.5-1.5 2.75 2.75 4.75-4.75 1.5 1.5z"/>
+                    </svg>
+                </div>
+                <h3 class="process-card__title">Receive Your Art</h3>
+                <p class="process-card__description">Get your custom piece</p>
+            </div>
+        </section>
+
+        <section class="form-section">
+            <form action="#" method="POST" class="custom-art-form">
+                
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="full_name">Full Name <span class="required">*</span></label>
+                        <input type="text" id="full_name" name="full_name" placeholder="John Doe" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email Address <span class="required">*</span></label>
+                        <input type="email" id="email" name="email" placeholder="john@example.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number <span class="required">*</span></label>
+                        <input type="tel" id="phone" name="phone" placeholder="+91 98765 43210" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="art_type">Art Type <span class="required">*</span></label>
+                        <select id="art_type" name="art_type" required>
+                            <option value="" disabled selected>Select type</option>
+                            <option value="oil">Oil Painting</option>
+                            <option value="acrylic">Acrylic Painting</option>
+                            <option value="digital">Digital Illustration</option>
+                            <option value="sketch">Pencil/Charcoal Sketch</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="description">Description <span class="required">*</span></label>
+                    <textarea id="description" name="description" rows="5" placeholder="Describe your vision in detail. What style, colors, mood, or specific elements would you like to include?" required></textarea>
+                </div>
+                
+                <div class="form-grid size-budget-grid">
+                    <div class="form-group">
+                        <label for="size">Size <span class="required">*</span></label>
+                        <select id="size" name="size" required>
+                            <option value="" disabled selected>Select size</option>
+                            <option value="small">Small (e.g., A4)</option>
+                            <option value="medium">Medium (e.g., A3)</option>
+                            <option value="large">Large (e.g., A2)</option>
+                            <option value="custom">Custom Size</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="budget">Budget Range (₹) <span class="required">*</span></label>
+                        <select id="budget" name="budget" required>
+                            <option value="" disabled selected>Select budget</option>
+                            <option value="b1">₹5,000 - ₹15,000</option>
+                            <option value="b2">₹15,000 - ₹30,000</option>
+                            <option value="b3">₹30,000 - ₹60,000</option>
+                            <option value="b4">₹60,000+</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group full-width">
+                    <label>Upload Reference Image (Optional)</label>
+                    <div class="upload-area">
+                        <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="17 8 12 3 7 8"></polyline>
+                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                        <p class="upload-text">Click to upload or drag and drop</p>
+                        <p class="upload-info">PNG, JPG up to 10MB</p>
+                        <input type="file" id="reference_image" name="reference_image" accept="image/png, image/jpeg" style="display: none;">
+                    </div>
+                </div>
+                
+                <button type="submit" class="button-submit">Submit Request</button>
+            </form>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="footer__container">
+            <div class="footer__main-content">
+                
+                <div class="footer__brand">
+                    <div class="footer__logo-group">
+                        <a href="../index.html" class="logo">
+                            <span class="footer__logo-text">Artify</span>
+                        </a>
+                            
+                    </div>
+                    <p class="footer__tagline">
+                        Bringing art to life &mdash; online and on your walls.
+                    </p>
+                </div>
+                
+                <div class="footer__column">
+                    <h4 class="footer__column-title">Explore</h4>
+                    <ul class="footer__links-list">
+                        <li class="footer__link-item"><a href="gallery.html" class="footer__link">Art Gallery</a></li>
+                        <li class="footer__link-item"><a href="custom-art.html" class="footer__link">Custom Art</a></li>
+                        <li class="footer__link-item"><a href="wall-painting.html" class="footer__link">Wall Painting</a></li>
+                        <li class="footer__link-item"><a href="reviews.html" class="footer__link">Reviews</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer__column">
+                    <h4 class="footer__column-title">For Artists</h4>
+                    <ul class="footer__links-list">
+                        <li class="footer__link-item"><a href="artist_dashboard.html" class="footer__link">Sell Your Art</a></li>
+                        <li class="footer__link-item"><a href="#" class="footer__link">Artist Guidelines</a></li>
+                        <li class="footer__link-item"><a href="#" class="footer__link">Commission Info</a></li>
+                        <li class="footer__link-item"><a href="#" class="footer__link">Success Stories</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer__column">
+                    <h4 class="footer__column-title">Connect</h4>
+                    <div class="footer__social-group">
+                        <a href="#" aria-label="Facebook" class="footer__social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/kalakar_dhruv/" aria-label="Instagram" class="footer__social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Twitter" class="footer__social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Email" class="footer__social-icon"><i class="fas fa-envelope"></i></a>
+                    </div>
+                    <p class="footer__contact-info">contact@artify.com</p>
+                </div>
+            </div>
+            
+            <div class="footer__copy">
+                &copy; 2024. Artify. All rights reserved.
+            </div>
+        </div>
+    </footer>
+    
+    
+    <script src="../js/custom-art.js"></script>
+</body>
+</html>

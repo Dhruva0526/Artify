@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artist Portfolio - Dhruv Sagar</title>
+    <link rel="stylesheet" href="../css/style.css"> <link rel="stylesheet" href="../css/artist-detail.css"> <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<body>
+
+    <header>
+        <nav id="main-nav" class="navbar">
+            <div class="navbar__logo-container">
+                <a href="../index.html" class="logo">
+                    <span class="navbar__logo-text">Artify</span>
+                </a>
+            </div>
+            
+            <button class="navbar__hamburger" aria-label="Toggle navigation menu" aria-expanded="false">
+                ☰
+            </button>
+            
+            <div class="navbar__links-group" id="main-nav-links"> 
+                <div class="navbar__link-item"><a href="gallery.html" class="navbar__link">Gallery</a></div>
+                <div class="navbar__link-item"><a href="artists.html" class="navbar__link">Artists</a></div>
+                <div class="navbar__link-item"><a href="custom-art.html" class="navbar__link">Custom Art</a></div>
+                <div class="navbar__link-item"><a href="wall-painting.html" class="navbar__link">Wall Painting</a></div>
+                <!-- <div class="navbar__link-item"><a href="artist_dashboard.html" class="navbar__link">Sell Art</a></div> -->
+            </div>
+            
+            <div class="navbar__icons-group">
+                <a href="shopping_cart.html" class="navbar__icon navbar__cart-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                </a>
+
+                <!-- LOGIN BUTTON -->
+                <a href="#" class="navbar__icon" onclick="openLogin()">Login</a>
+
+                <!-- PROFILE ICON (hidden initially) -->
+                <a href="profile.html" id="profileIcon" class="navbar__icon" style="display:none;">
+                    <i class="fas fa-user-circle"></i>
+                </a>
+
+            </div>
+
+        </nav>
+    </header>
+
+    <main class="portfolio-wrapper">
+        <header class="profile-card">
+            <div class="profile-layout">
+                <div class="profile-img-container">
+                    <img src="../assets/images/profile/dhruv.JPG" alt="Dhruv Sagar" class="main-avatar">
+                </div>
+                
+                <div class="profile-content">
+                    <div class="name-section">
+                        <h1>Dhruv Sagar</h1>
+                        <p class="specialty">Landscape & Abstract Specialist</p>
+                        <p class="location"><i class="fas fa-map-marker-alt"></i> Jaipur, India</p>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button class="btn-primary" id="followBtn">Follow</button>
+                        <button class="btn-secondary">Message</button>
+                        <button class="btn-icon"><i class="fas fa-share-alt"></i></button>
+                    </div>
+
+                    <div class="profile-stats">
+                        <span><strong>24</strong> Artworks</span>
+                        <span><strong>1.2k</strong> Followers</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <hr class="divider">
+
+        <section class="portfolio-gallery">
+            <h2 class="grid-title">Featured Portfolio</h2>
+            <div class="artwork-grid" id="artist-works">
+                <div class="art-card">
+                    <img src="../assets/images/artwork/sunset.jpeg" alt="Sunset Dreams">
+                    <div class="art-info">
+                        <h3>Sunset Dreams</h3>
+                        <p>₹15,000</p>
+                    </div>
+                </div>
+                <div class="art-card">
+                    <img src="../assets/images/artwork/nature.jpeg" alt="Nature's Canvas">
+                    <div class="art-info">
+                        <h3>Nature's Canvas</h3>
+                        <p>₹18,000</p>
+                    </div>
+                </div>
+                <div class="art-card">
+                    <img src="../assets/images/artwork/emotion.webp" alt="Abstract Emotions">
+                    <div class="art-info">
+                        <h3>Abstract Emotions</h3>
+                        <p>₹17,000</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer__container">
+            <div class="footer__main-content">
+                
+                <div class="footer__brand">
+                    <div class="footer__logo-group">
+                        <a href="../index.html" class="logo">
+                            <span class="footer__logo-text">Artify</span>
+                        </a>
+                            
+                    </div>
+                    <p class="footer__tagline">
+                        Bringing art to life &mdash; online and on your walls.
+                    </p>
+                </div>
+                
+                <div class="footer__column">
+                    <h4 class="footer__column-title">Explore</h4>
+                    <ul class="footer__links-list">
+                        <li class="footer__link-item"><a href="gallery.html" class="footer__link">Art Gallery</a></li>
+                        <li class="footer__link-item"><a href="custom-art.html" class="footer__link">Custom Art</a></li>
+                        <li class="footer__link-item"><a href="wall-painting.html" class="footer__link">Wall Painting</a></li>
+                        <li class="footer__link-item"><a href="reviews.html" class="footer__link">Reviews</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer__column">
+                    <h4 class="footer__column-title">For Artists</h4>
+                    <ul class="footer__links-list">
+                        <li class="footer__link-item"><a href="artist_dashboard.html" class="footer__link">Sell Your Art</a></li>
+                        <li class="footer__link-item"><a href="#" class="footer__link">Artist Guidelines</a></li>
+                        <li class="footer__link-item"><a href="#" class="footer__link">Commission Info</a></li>
+                        <li class="footer__link-item"><a href="#" class="footer__link">Success Stories</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer__column">
+                    <h4 class="footer__column-title">Connect</h4>
+                    <div class="footer__social-group">
+                        <a href="#" aria-label="Facebook" class="footer__social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/kalakar_dhruv/" aria-label="Instagram" class="footer__social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Twitter" class="footer__social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Email" class="footer__social-icon"><i class="fas fa-envelope"></i></a>
+                    </div>
+                    <p class="footer__contact-info">contact@artify.com</p>
+                </div>
+            </div>
+            
+            <div class="footer__copy">
+                &copy; 2024. Artify. All rights reserved.
+            </div>
+        </div>
+    </footer>
+    <script src="../js/artist-detail.js"></script>
+</body>
+</html>
